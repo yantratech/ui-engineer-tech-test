@@ -1,5 +1,7 @@
 # Audit
 
+> **Write this file yourself, in your own words.** No AI drafting, rewriting or polishing; a spellchecker is fine. See the AI policy in `BRIEF.md`.
+
 Part 1: your review of the trades list migration (`/trades`) against the design reference.
 
 ## 1a. Component review

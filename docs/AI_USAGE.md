@@ -1,5 +1,7 @@
 # AI usage
 
+> **Write this file yourself, in your own words.** No AI drafting, rewriting or polishing; a spellchecker is fine. See the AI policy in `BRIEF.md`.
+
 This is a key part of the submission that we read closely. Remember ...
 
 > **We are not testing whether you used AI. We are testing how you directed it.**

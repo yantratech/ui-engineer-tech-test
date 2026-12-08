@@ -30,6 +30,10 @@ Sections that show "Not yet implemented" are outside this exercise.
 
 We use AI tooling heavily ourselves. **We expect you will want to use it, and we are testing how you directed it.** Use `AI_USAGE.md` to tell us specifically how you steered your AI tools toward a result you are happy to submit.
 
+**The code can be AI-assisted. The written notes cannot.** `AUDIT.md`, `DECISIONS.md` and `AI_USAGE.md` must be written by you, in your own words. Don't have an AI tool draft them, rewrite them, summarise your session into them or "tidy them up". A spellchecker is fine. These notes are how we see what you noticed and how you think, and AI-written prose hides exactly that. Short, rough notes in your own voice beat polished paragraphs.
+
+The repo includes an `AGENTS.md` that tells coding agents not to write these files. Leave it in place.
+
 ## Part 1: Review the migration (~40 minutes)
 
 Treat your colleague's work as a pull request you have been asked to review before it merges. Write your review in `AUDIT.md`.

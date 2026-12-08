@@ -1,5 +1,7 @@
 # Decisions
 
+> **Write this file yourself, in your own words.** No AI drafting, rewriting or polishing; a spellchecker is fine. See the AI policy in `BRIEF.md`.
+
 Use this document to log meaningful decisions. Short entries of a sentence or two are fine.
 
 Explain what you chose, why, and what the downside is. Communicating design and technical trade-offs is a crucial part of our daily work.
