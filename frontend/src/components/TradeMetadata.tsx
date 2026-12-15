@@ -2,52 +2,83 @@
 
 import styled from "styled-components";
 import { Badge, statusTone } from "./ui";
-import { formatDate } from "@/lib/format";
+import { formatDate, formatNotional } from "@/lib/format";
 import type { TradeDetail } from "@/lib/schemas";
 
 const Wrap = styled.div`
-  background: ${({ theme }) => theme.colors.surface};
-  border: 1px solid ${({ theme }) => theme.colors.border};
-  border-radius: ${({ theme }) => theme.radii.lg};
-  padding: ${({ theme }) => theme.space.xl};
+  background: var(--bg-raised);
+  border: var(--border-width-hairline) solid var(--border-default);
+  border-radius: var(--radius-surface);
+  overflow: hidden;
+  min-width: 0;
 `;
 
 const Top = styled.div`
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: ${({ theme }) => theme.space.md};
+  gap: var(--space-16);
+  padding: var(--space-16);
+  border-bottom: var(--border-width-hairline) solid var(--border-divider);
+`;
+
+const HeadingGroup = styled.div`
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
 `;
 
 const Id = styled.p`
   margin: 0;
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: ${({ theme }) => theme.fontSizes.xs};
-  color: ${({ theme }) => theme.colors.textFaint};
+  font-family: var(--family-mono);
+  font-size: var(--text-meta);
+  line-height: var(--text-meta-line-height);
+  font-weight: var(--text-meta-weight);
+  color: var(--fg-tertiary);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
 `;
 
 const Title = styled.h1`
-  margin: ${({ theme }) => `${theme.space.xs} 0 0`};
-  font-size: ${({ theme }) => theme.fontSizes.lg};
-  font-weight: ${({ theme }) => theme.weights.semibold};
+  margin: 0;
+  font-size: var(--text-heading-lg);
+  line-height: var(--text-heading-lg-line-height);
+  font-weight: var(--text-heading-lg-weight);
+  letter-spacing: var(--text-heading-lg-tracking);
+  color: var(--fg-default);
 `;
 
 const Fields = styled.dl`
-  margin: ${({ theme }) => `${theme.space.xl} 0 0`};
+  margin: 0;
+  padding: var(--space-16);
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: ${({ theme }) => theme.space.lg};
+  gap: var(--space-16);
+
+  @media (max-width: 768px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 `;
 
 const Field = styled.div`
+  min-width: 0;
+
   dt {
-    font-size: ${({ theme }) => theme.fontSizes.xs};
-    text-transform: uppercase;
-    color: ${({ theme }) => theme.colors.textFaint};
+    font-size: var(--text-label);
+    line-height: var(--text-label-line-height);
+    font-weight: var(--text-label-weight);
+    color: var(--fg-tertiary);
   }
+
   dd {
-    margin: 4px 0 0;
-    font-size: ${({ theme }) => theme.fontSizes.md};
+    margin: var(--space-4) 0 0;
+    font-size: var(--text-body);
+    line-height: var(--text-body-line-height);
+    font-weight: var(--text-body-weight);
+    color: var(--fg-default);
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
   }
 `;
 
@@ -55,10 +86,10 @@ export function TradeMetadata({ trade }: { trade: TradeDetail }) {
   return (
     <Wrap>
       <Top>
-        <div>
+        <HeadingGroup>
           <Id>{trade.trade_id}</Id>
           <Title>{trade.counterparty_name}</Title>
-        </div>
+        </HeadingGroup>
         <Badge $tone={statusTone(trade.status)}>{trade.status}</Badge>
       </Top>
       <Fields>
@@ -68,7 +99,7 @@ export function TradeMetadata({ trade }: { trade: TradeDetail }) {
         </Field>
         <Field>
           <dt>Notional</dt>
-          <dd>{trade.notional_amount.toLocaleString("en-US")}</dd>
+          <dd>{formatNotional(trade.notional_amount, trade.currency_code)}</dd>
         </Field>
         <Field>
           <dt>Trade date</dt>
