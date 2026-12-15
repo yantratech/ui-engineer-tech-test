@@ -1,5 +1,6 @@
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, vi } from "vitest";
 import { screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import { TradesTable } from "@/components/TradesTable";
 import { renderWithProviders } from "./helpers";
 import type { Trade } from "@/lib/schemas";
@@ -42,5 +43,33 @@ describe("TradesTable", () => {
     ];
     renderWithProviders(<TradesTable trades={trades} />);
     expect(screen.getByText("dispute")).toBeInTheDocument();
+  });
+
+  it("renders an empty state when there are no trades", () => {
+    renderWithProviders(<TradesTable trades={[]} />);
+    expect(screen.getByText(/no trades found/i)).toBeInTheDocument();
+  });
+
+  it("calls onSelect when clicking a row or pressing Enter/Space", async () => {
+    const user = userEvent.setup();
+    const onSelect = vi.fn();
+    const trades: Trade[] = [
+      makeTrade({
+        id: "dddddddd-dddd-dddd-dddd-dddddddddddd",
+        trade_id: "MW-2001",
+        status: "dispute",
+      }),
+    ];
+
+    renderWithProviders(<TradesTable trades={trades} onSelect={onSelect} />);
+    const row = screen.getByRole("row", { name: /open trade mw-2001/i });
+
+    await user.click(row);
+    expect(onSelect).toHaveBeenCalledWith("dddddddd-dddd-dddd-dddd-dddddddddddd");
+
+    row.focus();
+    await user.keyboard("{Enter}");
+    await user.keyboard(" ");
+    expect(onSelect).toHaveBeenCalledTimes(3);
   });
 });
