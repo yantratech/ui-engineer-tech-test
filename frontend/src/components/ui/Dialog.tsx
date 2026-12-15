@@ -6,32 +6,37 @@ import type { ReactNode } from "react";
 const Overlay = styled.div`
   position: fixed;
   inset: 0;
-  background: ${({ theme }) => theme.colors.overlay};
+  background: var(--state-scrim);
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: ${({ theme }) => theme.space.lg};
-  z-index: 50;
+  padding: var(--space-16);
+  z-index: var(--layer-modal);
 `;
 
 const Box = styled.div`
-  background: ${({ theme }) => theme.colors.surface};
-  border-radius: ${({ theme }) => theme.radii.lg};
-  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.12);
+  background: var(--bg-raised);
+  color: var(--fg-default);
+  border: var(--border-width-hairline) solid var(--border-subtle);
+  border-radius: var(--radius-surface);
+  box-shadow: var(--elevation-mid);
   width: 100%;
   max-width: 560px;
+  max-height: 100%;
+  overflow-y: auto;
 `;
 
 const Header = styled.header`
-  padding: ${({ theme }) =>
-    `${theme.space.md} ${theme.space.lg}`};
-  border-bottom: 1px solid ${({ theme }) => theme.colors.border};
-  font-size: ${({ theme }) => theme.fontSizes.md};
-  font-weight: ${({ theme }) => theme.weights.semibold};
+  padding: var(--space-16) var(--space-24);
+  border-bottom: var(--border-width-hairline) solid var(--border-divider);
+  font-size: var(--text-heading-lg);
+  line-height: var(--text-heading-lg-line-height);
+  font-weight: var(--text-heading-lg-weight);
+  letter-spacing: var(--text-heading-lg-tracking);
 `;
 
 const Body = styled.div`
-  padding: ${({ theme }) => theme.space.lg};
+  padding: var(--space-24);
 `;
 
 interface DialogProps {
@@ -45,7 +50,11 @@ export function Dialog({ open, onClose, title, children }: DialogProps) {
   if (!open) return null;
   return (
     <Overlay onClick={onClose}>
-      <Box role="dialog" aria-label={title} onClick={(e) => e.stopPropagation()}>
+      <Box
+        role="dialog"
+        aria-label={title}
+        onClick={(e) => e.stopPropagation()}
+      >
         {title ? <Header>{title}</Header> : null}
         <Body>{children}</Body>
       </Box>

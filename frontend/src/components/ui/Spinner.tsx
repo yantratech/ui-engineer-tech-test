@@ -11,10 +11,10 @@ export const Spinner = styled.span.attrs({
   "aria-label": "Loading",
 })`
   display: inline-block;
-  width: 16px;
-  height: 16px;
-  border-radius: 50%;
-  border: 2px solid ${({ theme }) => theme.colors.border};
-  border-top-color: ${({ theme }) => theme.colors.accent};
-  animation: ${spin} 0.8s linear infinite;
+  width: var(--icon-default);
+  height: var(--icon-default);
+  border-radius: var(--radius-pill);
+  border: var(--border-width-rule) solid var(--border-default);
+  border-top-color: var(--brand-control);
+  animation: ${spin} var(--duration-slowest) linear infinite;
 `;

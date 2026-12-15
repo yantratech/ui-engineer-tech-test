@@ -83,21 +83,41 @@ const InputForm = styled.form`
   padding: ${({ theme }) => theme.space.md};
   border-top: 1px solid ${({ theme }) => theme.colors.border};
   display: flex;
-  gap: ${({ theme }) => theme.space.sm};
+  align-items: center;
+  gap: var(--space-8);
 
   input {
     flex: 1;
-    padding: ${({ theme }) =>
-      `${theme.space.sm} ${theme.space.md}`};
-    border: 1px solid ${({ theme }) => theme.colors.border};
-    border-radius: ${({ theme }) => theme.radii.md};
-    background: ${({ theme }) => theme.colors.surface};
+    min-width: 0;
+    height: var(--control-md-height);
+    padding: var(--space-4) var(--space-8);
+    border: var(--border-width-hairline) solid var(--border-control);
+    border-radius: var(--radius-control);
+    background: var(--bg-default);
+    color: var(--fg-default);
     font-family: inherit;
-    font-size: ${({ theme }) => theme.fontSizes.md};
+    font-size: var(--text-control);
+    line-height: var(--text-control-line-height);
+    font-weight: var(--text-control-weight);
+    transition:
+      border-color var(--duration-quick) var(--easing-standard),
+      box-shadow var(--duration-quick) var(--easing-standard);
+
+    &::placeholder {
+      color: var(--fg-placeholder);
+    }
+
+    &:hover:not(:disabled) {
+      border-color: var(--border-strong);
+    }
 
     &:focus {
       outline: none;
-      border-color: ${({ theme }) => theme.colors.accent};
+      border-color: var(--border-strong);
+    }
+
+    &:focus-visible {
+      box-shadow: var(--focus-ring);
     }
   }
 `;
@@ -177,7 +197,7 @@ export function AssistantDrawer() {
             placeholder="Ask the assistant…"
             aria-label="Assistant message"
           />
-          <Button type="submit" $size="sm" disabled={!connected}>
+          <Button type="submit" disabled={!connected}>
             Send
           </Button>
         </InputForm>
