@@ -18,9 +18,10 @@ const Header = styled.div`
 
   h1 {
     margin: 0;
-    font-size: var(--text-heading-lg);
+    font-size: var(--text-title);
     line-height: var(--text-title-line-height);
     font-weight: var(--text-title-weight);
+    letter-spacing: var(--text-title-tracking);
   }
 `;
 
@@ -29,8 +30,8 @@ const FilterRow = styled.div`
 `;
 
 const shimmer = keyframes`
-  from { left: -40%; }
-  to { left: 100%; }
+  from { transform: translateX(-100%); }
+  to { transform: translateX(350%); }
 `;
 
 const SkeletonRow = styled.div`
@@ -39,22 +40,21 @@ const SkeletonRow = styled.div`
   height: var(--row-lg);
   margin-bottom: var(--space-4);
   border-radius: var(--radius-small);
-  background: #eef0ef;
+  background: var(--skeleton-base);
 
   &::after {
     content: "";
     position: absolute;
-    top: 0;
-    bottom: 0;
-    left: -40%;
+    inset: 0 auto 0 0;
     width: 40%;
     background: linear-gradient(
       90deg,
       transparent,
-      rgba(255, 255, 255, 0.7),
+      var(--skeleton-pulse),
       transparent
     );
-    animation: ${shimmer} 1.2s linear infinite;
+    will-change: transform;
+    animation: ${shimmer} 1.2s var(--easing-standard) infinite;
   }
 `;
 
@@ -90,10 +90,12 @@ function TradesPageInner() {
   const params = useSearchParams();
   const statuses = parseStatuses(params.getAll("status"));
 
+  const allTradesQuery = useListTradesQuery(undefined);
   const query = useListTradesQuery(
     statuses.length > 0 ? statuses : undefined,
   );
   const trades = query.data ?? [];
+  const countSource = allTradesQuery.data ?? trades;
 
   const counts = useMemo(() => {
     const acc: Record<TradeStatus, number> = {
@@ -103,9 +105,9 @@ function TradesPageInner() {
       deleted: 0,
       error: 0,
     };
-    for (const t of trades) acc[t.status] += 1;
+    for (const t of countSource) acc[t.status] += 1;
     return acc;
-  }, [trades]);
+  }, [countSource]);
 
   const setStatuses = (next: TradeStatus[]) => {
     const sp = new URLSearchParams();
@@ -138,7 +140,10 @@ function TradesPageInner() {
           description="Check the API is running on http://localhost:8000."
         />
       ) : (
-        <TradesTable trades={trades} />
+        <TradesTable
+          trades={trades}
+          onSelect={(id) => router.push(`/trades/${id}`)}
+        />
       )}
     </div>
   );
